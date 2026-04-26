@@ -1,28 +1,20 @@
-﻿using NodePayload.Model;
+﻿using NodePayload.Data;
+using NodePayload.Model;
 
 namespace NodePayload.Service
 {
     public class NodeService
     {
-        private List<NodeModel> GetFlatData()
+        private readonly AppDbContext _context; 
+
+        public NodeService(AppDbContext context)
         {
-            return new List<NodeModel>
-            {
-                new NodeModel { Id = 2,  ParentId = null },
-                new NodeModel { Id = 7,  ParentId = 2 },
-                new NodeModel { Id = 5,  ParentId = 2 },
-                new NodeModel { Id = 10, ParentId = 7 },
-                new NodeModel { Id = 6,  ParentId = 7 },
-                new NodeModel { Id = 9,  ParentId = 5 },
-                new NodeModel { Id = 5,  ParentId = 6 },
-                new NodeModel { Id = 11, ParentId = 6 },
-                new NodeModel { Id = 4,  ParentId = 9 }
-            };
+            _context = context;
         }
 
         public List<NodeModel> GetNodes()
         {
-            var allNodes = GetFlatData();
+            var allNodes = _context.Nodes.ToList();
 
             var lookup = allNodes
                 .GroupBy(n => n.Id)
