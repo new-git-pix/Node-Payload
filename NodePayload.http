@@ -1,0 +1,6 @@
+@NodePayload_HostAddress = http://localhost:5204
+
+GET {{NodePayload_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
